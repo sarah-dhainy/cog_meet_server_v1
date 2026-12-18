@@ -1,0 +1,9 @@
+dist/
+node_modules/
+coverage/
+package-lock.json
+docs/
+spikes/
+proto/
+e2e/
+*.md

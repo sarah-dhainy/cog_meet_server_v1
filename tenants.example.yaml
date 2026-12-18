@@ -1,0 +1,21 @@
+# Tenants, plans and project keys for the pilot (O3: no database in v1).
+# Copy to tenants.local.yaml (git ignores *.local.yaml) and put real secrets there.
+# Make a secret with:  node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+#
+# The server refuses to start if this file is invalid: slugs must be lowercase
+# words joined by dashes, key ids unique, secrets at least 32 characters.
+
+tenants:
+  - slug: light-school
+    name: Light School
+    plan:
+      max_participants_per_room: 100 # S1 default room size and the cap
+      max_room_minutes: 240 # rooms are closed after this
+    projects:
+      - slug: edulab
+        name: EduLab
+        # Where cog_meet POSTs signed events (W1–W3). Optional.
+        webhook_url: http://localhost:8000/api/cog-meet/webhook
+        keys:
+          - id: edulab-local
+            secret: replace-me-with-a-random-secret-of-32-chars-or-more

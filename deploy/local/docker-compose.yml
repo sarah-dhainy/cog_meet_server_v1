@@ -1,0 +1,23 @@
+# Local LiveKit with cog_meet's config, so its webhooks reach the server
+# running on your machine (npm run dev, port 8080).
+#
+#   docker compose -f deploy/local/docker-compose.yml up -d
+#
+# If you already run the plain `cog_meet_livekit` container (`--dev`), stop it
+# first: both use ports 7880-7882.
+
+services:
+  livekit:
+    image: livekit/livekit-server:v1.14.0
+    container_name: cog_meet_livekit
+    command: --config /etc/livekit.yaml
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+    ports:
+      - '7880:7880'
+      - '7881:7881'
+      - '7882:7882/udp'
+      - '127.0.0.1:6789:6789'
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    restart: unless-stopped

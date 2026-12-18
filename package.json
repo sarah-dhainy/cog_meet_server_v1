@@ -1,0 +1,43 @@
+{
+  "name": "cog_meet_server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "cog_meet control plane: multi-tenant server API, tokens and webhooks around a self-hosted LiveKit media server",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/main.ts",
+    "start": "node --env-file=.env dist/main.js",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:livekit": "vitest run --config vitest.livekit.config.ts",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "sign-request": "tsx --env-file=.env scripts/sign-request.ts"
+  },
+  "dependencies": {
+    "fastify": "5.12.10",
+    "jose": "6.3.1",
+    "livekit-server-sdk": "2.20.2",
+    "pino": "10.4.0",
+    "prom-client": "15.1.3",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@livekit/rtc-node": "1.2.4",
+    "@types/node": "22.20.8",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}

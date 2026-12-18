@@ -1,0 +1,43 @@
+# docs/conventions.md §12: tests plus formatter and linter on every pull
+# request into staging or main. A red check blocks the merge.
+name: checks
+
+on:
+  pull_request:
+    branches: [staging, main]
+  push:
+    branches: [staging, main]
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  livekit:
+    # The same API against a real LiveKit 1.14 with real participants.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Download LiveKit server 1.14.0
+        run: |
+          curl -sSL -o lk.tgz https://github.com/livekit/livekit/releases/download/v1.14.0/livekit_1.14.0_linux_amd64.tar.gz
+          mkdir -p .lk && tar -xzf lk.tgz -C .lk
+      - run: npm run test:livekit
+        env:
+          LIVEKIT_BIN: ${{ github.workspace }}/.lk/livekit-server

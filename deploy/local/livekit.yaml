@@ -1,0 +1,31 @@
+# LiveKit server config for local development (the media engine, D10).
+# Used by deploy/local/docker-compose.yml. Production config lives in cog_meet_infra.
+
+port: 7880
+rtc:
+  tcp_port: 7881 # TCP fallback when UDP is blocked (N2)
+  udp_port: 7882 # one UDP port for all media, easy to map in Docker
+  use_external_ip: false
+  node_ip: 127.0.0.1 # local only; production uses the VPS public IP
+
+# Local key only (LiveKit wants 32+ characters even locally).
+# Real deployments use their own random secret, kept out of git.
+keys:
+  devkey: cogmeet-local-dev-secret-0123456789abcdef
+
+room:
+  empty_timeout: 600
+  departure_timeout: 20
+
+# LiveKit reports room and participant events to cog_meet_server, which turns
+# them into signed webhooks for each project (W1–W3).
+webhook:
+  api_key: devkey
+  urls:
+    - http://host.docker.internal:8080/internal/livekit/webhook
+
+# Media metrics (bitrate, packet loss, CPU) for Prometheus (O2).
+prometheus_port: 6789
+
+logging:
+  level: info
